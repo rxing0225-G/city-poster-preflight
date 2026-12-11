@@ -2,7 +2,7 @@
 
 ## 先确认发行语，再确定名字
 
-1. 一条记录只代表一处景点、一个发行语和一个母版版本。国内／海外切换不是替换城名就结束。海外本地版默认使用当地目标读者常用书面语；多语城市按发行对象选语言（如面向蒙特利尔法语读者用 fr-CA），不假定一城只有一种语言。中国社媒版用 zh-Hans 写独立题眼，保留当地名作次级识别。只有明确要英语版才单独做英语版。
+1. 一条记录只代表一个景点、发行语、渠道和版本。国内／海外切换不是替换城名就结束。海外本地版默认使用当地目标读者常用书面语；多语城市按发行对象选语言（如面向蒙特利尔法语读者用 fr-CA），不假定一城只有一种语言。中国社媒版用 zh-Hans 写独立题眼，保留当地名作次级识别。只有明确要英语版才单独做英语版。
 2. 分开存 `city_local`（官方当地名）、`city_zh`、`city_intl`（按发行语核对的国际写法，可与当地名相同）、`spot_local`、`spot_display`。同名就合一，不强制第二行或全大写。保留重音、连字、撇号及官方大小写；如 Montréal，不是 Montreal 的机械替换。中国已确认的 TSINGTAO 保留在对应系列版，不能作为其他城市的拼写模板。
 3. 先查当地市政／文旅、景区或文化机构，再核地标轮廓。多语名称按目标地区官方用法，争议名称或原住民地名保留来源及上下文。坐标另核：标明 `landmark / viewpoint` 所指，源坐标为 WGS84 十进制，经纬度各按四舍五入到整分，分到 60 进一度，保留 N/S/E/W。点位和坐标来源不一致时 HOLD，机位可用于考证但不印文字。没有可信雅称时用经批准的地点短签或系列印记，不假造本地昵称或官方章。
 
@@ -29,6 +29,6 @@ SVG 用可编辑的文本，每块记录语言及方向，不依赖隐藏的方�
 - **Montréal，fr-CA，LTR**：Belvédère Kondiaronk，题眼 « La ville au pied du mont Royal »，对应从山上铺开的楼群。核重音、官方拼写和长签注，海报可不印引号。[蒙特利尔市](https://montreal.ca/lieux/belvedere-kondiaronk)
 - **دبي / Dubai，ar-AE，RTL**：خور دبي，题眼 « ترسم العبرة خطًّا على الماء »，对应阿布拉船划过水面；仅在画中确有船时用。阿语字块右起，坐标保持独立 LTR，不镜像 Logo。[迪拜官方文旅](https://www.visitdubai.com/ar/places-to-visit/abra-creek-crossing)
 
-建议输出工作卡：`id / edition=B / city_local / city_zh / city_intl / spot_local / spot_display / locale / direction / headline / visual_anchor / name_source / coordinates / coordinate_source / point_type / layout_id / font_and_fallback / copy_review / raster_review / png_sha256 / status`。样例未提供已核坐标、最终渲染或母语签核，所以不进入 `release-ready`。
+按 [统一清单](manifest.md) 存工作卡：`asset_id / profile / edition / locale / direction / city_local / spot_local / headline / expected_copy / name_source / landmark_source / coordinate_source / source_crs / lat / lon / coordinates / point_type / file_sha256 / checks / status`。地名证据不替代图中身份、点位证据；样例缺最终像素或审校人，故只保留 draft 或 HOLD。保留字体家族与回退，可放入 `typeface`，实际更换会使文案排版相关证据需要复核。
 
 排印依据：[Unicode CLDR 语言标记](https://www.unicode.org/reports/tr35/) · [W3C 日本语布局要求](https://www.w3.org/TR/jlreq/) · [W3C 双向文字排版](https://www.w3.org/International/docs/bp-html-bidi/) · [W3C 阿拉伯文版式要求](https://www.w3.org/International/alreq/)。

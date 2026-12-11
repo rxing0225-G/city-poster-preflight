@@ -1,27 +1,33 @@
-# 城市海报防返工 Skill
+# City Poster Preflight · 城市海报创意与防返工
 
-给做城市文旅海报、城市系列图和社交平台图文的人用。**避免整套做完才发现地标不好认、文案像模板、首图一裁就丢重点。**
+先帮你选方向，再帮你找出哪张还不能交。适用于城市文旅海报、系列图、客户项目及社媒首图。不是生图器或发布器。
 
-- **要审稿**：分开看单张、连翻、总览和发布首图；没看清和没验证的，不当作事实。
-- **要改稿**：锁住用户已确认的构图和 Logo，把文案、字区、裁切分别处理。
-- **要批量**：先做代表样和边界样，再决定哪些规则推向全组。适用于按省份或地理方位分批的系列。
+- **选方向**：「保留同一座桥，不出图。给我三种不同的读法，指出各自最容易输在哪。」看 [12 种构图 × 8 种媒介](references/art-direction.md)。
+- **只审稿**：「审五张原图和一张总览，只列三个最影响交付的问题。锁 Logo，模拟方形首图。」不重写文案。
+- **授权改稿与复验**：「仅改题眼，比较两份同尺寸 PNG，并查签注与署名有没有被动。」按区域作差异，保持原件。
+- **跨语言版本**：「为新文旅项目比较东京 ja-JP 与中文社媒各自的写法。」看 [当地语言、方向和地域证据](references/international-copy.md)。普通项目不自动套用 [一笔一城](references/yibi-yicheng.md)。
 
-## 一笔一城｜国内版与海外版
+## 跑一个从失败到修正的例子
 
-- **要做带文案成品**：锁定 3:4、R36、暖纸和刷痕，分开交付清晰 PNG 与可编辑 SVG。不把无字底图或待审校样当成可发稿。
-- **要做海外城市**：先定受众语言与官方地名，再按画面重新写当地语言题眼。按目标文字处理变音符号、禁则、右到左书写等；中文社媒另出一版，不挤满同张海报。
-- **要验收**：既检查原像素有无横线压字、乱码、裁切，也检查平台首图和连翻；不自动发帖。
+```sh
+python scripts/check_locale.py --self-test
+python scripts/check_locale.py examples/locale-smoke-tests.json
+python scripts/make_demo.py ./demo-city
+```
 
-## 调用示例
+第三条生成本地合成图、数据、两轮报告和校样。第一轮：标题裁切 40% FAIL、署名误改 FAIL、坐标缺证 HOLD、阿语排印缺证 HOLD，以及一份**模拟证据** PASS。第二轮只解决前两个已演示的问题，仍不给没有证据的真实作品发通行证。对照 `summary.md`、`proofs.html`、`issues.csv`、`recheck.json`。本包不含私有 PDF、作品、字体或 Logo。完整样例建议安装 Pillow，离线可运行。
 
-在已经安装该 Skill 的 Agent 中输入：
+## 自己的材料
 
-> $city-poster-preflight 审查这组五城海报。只给有依据的问题和修改顺序，不改稿。分别看原图、连翻和小红书首图；具名地标有疑点就查官方资料。
+```sh
+python scripts/check_locale.py path/to/manifest.json --report-dir ./review-01
+python scripts/check_locale.py path/to/revised.json --previous-report ./review-01/recheck.json --report-dir ./review-02
+python scripts/check_locale.py --require-release --json path/to/final.json
+```
 
-> $city-poster-preflight 做东京的「一笔一城」带文案日文版，保留画笔和签注布局，按 ja-JP 重写题眼；另列中文社媒稿，不发布。
+- **Python 3.9+ 标准库**：字段、地理格式、重复记录、PNG 头与重新计算的 SHA-256、SVG 结构、裁切几何、证据状态汇总和报告。
+- **装 Pillow 后**：解码原图、标注、实际裁窗导出、像素差异；没有 Pillow 时锁区验收标 HOLD，不报通过。
+- **没有图像工具**：仍能整理授权、创意方向与资料缺口，不能说看过原像素。没有联网不能独立核地名。没有合格语言审校者不能把正则通过当作当地人审过。SVG 元素检查不保证 Photoshop、PhotoCraft 或浏览器中的文字呈现。
+- **发布门槛**：PASS 是符合已声明规格和已记录检查，不验证审核人身份、外部来源真伪或传播效果。没有实际作品或审核证据就用 HOLD。
 
-直接阅读：[SKILL.md](SKILL.md) · [关卡卡片与回归用例](references/preflight-cards.md) · [海外城市文案与排印](references/international-copy.md)
-
-它是制作和审查流程，不是生图模型，不会自动发布，也不预测流量。
-
-离线回归：`python scripts/check_locale.py --self-test`。样例只验证元数据与错误拦截，不替代地理、语言和实际像素验收。
+[数据协议与状态](references/manifest.md) · [行为回归与验收](references/preflight-cards.md) · [Skill 入口](SKILL.md)
